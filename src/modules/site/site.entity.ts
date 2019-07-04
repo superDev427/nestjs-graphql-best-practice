@@ -20,16 +20,6 @@ export class Site {
 	@IsNotEmpty()
 	name: string
 
-	@Column()
-	@IsString()
-	@IsNotEmpty()
-	address: string
-
-	@Column()
-	@IsString()
-	@IsNotEmpty()
-	phone: string
-
 	@CreateDateColumn({ type: 'timestamp' })
 	createdAt: string
 
