@@ -19,17 +19,15 @@ export class Permission {
 	@Column()
 	@IsString()
 	@IsNotEmpty()
-	@Index({ unique: true })
 	code: string
 
 	@Column()
 	@IsString()
 	description: string
 
-	@CreateDateColumn({ type: 'timestamp' })
+	@CreateDateColumn()
 	createdAt: string
-
-	@UpdateDateColumn({ type: 'timestamp' })
+	@UpdateDateColumn()
 	updatedAt: string
 
 	@BeforeInsert()
