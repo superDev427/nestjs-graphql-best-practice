@@ -5,26 +5,35 @@ import {
 	BeforeInsert,
 	BeforeUpdate
 } from 'typeorm'
-import { IsString } from 'class-validator'
+import { IsNotEmpty } from 'class-validator'
 import * as uuid from 'uuid'
 
-@Entity()
+@Entity({
+	name: 'file',
+	orderBy: {
+		createdAt: 'DESC'
+	}
+})
 export class File {
 	@ObjectIdColumn()
 	_id: string
 
 	@Column()
-	@IsString()
+	@IsNotEmpty()
 	filename: string
 
 	@Column()
-	@IsString()
+	@IsNotEmpty()
 	path: string
 
 	@Column()
 	createdAt: number
 	@Column()
 	updatedAt: number
+
+	constructor(params: any) {
+		Object.assign(this, params)
+	}
 
 	@BeforeInsert()
 	save() {
