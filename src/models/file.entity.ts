@@ -9,7 +9,7 @@ import { IsNotEmpty } from 'class-validator'
 import * as uuid from 'uuid'
 
 @Entity({
-	name: 'file',
+	name: 'files',
 	orderBy: {
 		createdAt: 'DESC'
 	}
