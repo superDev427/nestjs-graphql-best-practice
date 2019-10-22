@@ -1,6 +1,8 @@
 import { SchemaDirectiveVisitor } from 'graphql-tools'
-import { ForbiddenError } from 'apollo-server-express'
+import { ForbiddenError, AuthenticationError } from 'apollo-server-express'
 import { defaultFieldResolver } from 'graphql'
+import { getMongoRepository } from 'typeorm'
+import { Role } from '../../../models'
 
 class PermissionDirective extends SchemaDirectiveVisitor {
 	visitFieldDefinition(field) {
@@ -11,25 +13,25 @@ class PermissionDirective extends SchemaDirectiveVisitor {
 			const { currentUser } = args[2]
 
 			if (!currentUser) {
+				throw new AuthenticationError(
+					'Authentication token is invalid, please try again.'
+				)
+			}
+
+			// console.log(currentUser._id, permission)
+
+			const role = await getMongoRepository(Role).find({
+				where: {
+					userId: currentUser._id,
+					'permissions.code': permission
+				}
+			})
+
+			if (!role) {
 				throw new ForbiddenError('You are not authorized for this resource.')
 			}
 
-			console.log(currentUser, permission)
-
-			// const userpermission = await getMongoRepository(UserPermission).findOne({
-			// 	userId: currentUser._id,
-			// 	siteId: currentsite
-			// })
-
-			// // console.log(userpermission)
-
-			// const { permissions } = userpermission
-
-			// const index = permissions.map(item => item.code).indexOf(permission)
-
-			// if (index === -1) {
-			// 	throw new ApolloError('Unauthorized', '401', {})
-			// }
+			// console.log('Role', role)
 
 			return resolve.apply(this, args)
 		}
