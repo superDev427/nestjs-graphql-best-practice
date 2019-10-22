@@ -19,11 +19,9 @@ export class Form {
 	_id: string
 
 	@Column()
-	@IsNotEmpty()
 	content: string
 
 	@Column()
-	@IsNotEmpty()
 	state: number
 
 	@Column()
