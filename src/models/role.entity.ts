@@ -15,6 +15,14 @@ export class Role {
 
 	@Expose()
 	@Column()
+	code: string
+
+	@Expose()
+	@Column()
+	description: string
+
+	@Expose()
+	@Column()
 	nodeId: string
 
 	@Expose()
